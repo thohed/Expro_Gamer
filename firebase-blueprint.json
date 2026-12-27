@@ -1,0 +1,498 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered Expo Gamer player or staff profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "playerCode": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "mobile": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "inGameName": { "type": "string" },
+        "inGameUid": { "type": "string" },
+        "roleId": { "type": "string" },
+        "roleName": { "type": "string" },
+        "banned": { "type": "boolean" },
+        "matchesPlayed": { "type": "integer" },
+        "totalKills": { "type": "integer" },
+        "totalWon": { "type": "number" },
+        "referralCode": { "type": "string" },
+        "referredBy": { "type": "string" },
+        "termsAccepted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "playerCode", "username", "email", "roleId", "banned", "matchesPlayed", "totalKills", "totalWon", "termsAccepted", "createdAt", "updatedAt"]
+    },
+    "MobileIndex": {
+      "title": "MobileIndex",
+      "description": "Uniqueness index guaranteeing one account per Bangladesh mobile number",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "AdminAssignment": {
+      "title": "AdminAssignment",
+      "description": "Staff/Admin role binding keyed by UID",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "roleId": { "type": "string" },
+        "roleName": { "type": "string" },
+        "assignedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "roleId", "roleName", "assignedBy", "createdAt", "updatedAt"]
+    },
+    "Role": {
+      "title": "Role",
+      "description": "RBAC role with per-module View/Create/Edit/Delete/Approve matrix",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "isSystem": { "type": "boolean" },
+        "permissions": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "isSystem", "permissions", "createdAt", "updatedAt"]
+    },
+    "Game": {
+      "title": "Game",
+      "description": "Dynamic esports game category",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "nameBn": { "type": "string" },
+        "slug": { "type": "string" },
+        "bannerKey": { "type": "string" },
+        "bannerUrl": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "nameBn", "slug", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "GameMode": {
+      "title": "GameMode",
+      "description": "Dynamic mode within a game category",
+      "type": "object",
+      "properties": {
+        "gameId": { "type": "string" },
+        "name": { "type": "string" },
+        "nameBn": { "type": "string" },
+        "tag": { "type": "string" },
+        "bannerKey": { "type": "string" },
+        "bannerUrl": { "type": "string" },
+        "defaultType": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["gameId", "name", "nameBn", "tag", "defaultType", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "TournamentMatch": {
+      "title": "TournamentMatch",
+      "description": "Esports tournament or custom room match",
+      "type": "object",
+      "properties": {
+        "matchNumber": { "type": "string" },
+        "title": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "gameId": { "type": "string" },
+        "gameName": { "type": "string" },
+        "modeId": { "type": "string" },
+        "modeName": { "type": "string" },
+        "modeTag": { "type": "string" },
+        "mapName": { "type": "string" },
+        "platform": { "type": "string" },
+        "matchType": { "type": "string" },
+        "scheduledAtMillis": { "type": "integer" },
+        "entryFee": { "type": "number" },
+        "perKillReward": { "type": "number" },
+        "prizePool": { "type": "number" },
+        "prizeBreakdown": { "type": "array" },
+        "maxPlayers": { "type": "integer" },
+        "joinedCount": { "type": "integer" },
+        "rulesSummary": { "type": "string" },
+        "rulesLink": { "type": "string" },
+        "status": { "type": "string", "enum": ["UPCOMING", "LIVE", "COMPLETED", "CANCELLED"] },
+        "roomReleaseMinutesBefore": { "type": "integer" },
+        "roomReleased": { "type": "boolean" },
+        "eFootball": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchNumber", "title", "gameId", "modeId", "mapName", "platform", "matchType", "scheduledAtMillis", "entryFee", "perKillReward", "prizePool", "maxPlayers", "joinedCount", "status", "roomReleased", "eFootball", "createdAt", "updatedAt"]
+    },
+    "RoomSecrets": {
+      "title": "RoomSecrets",
+      "description": "Protected room ID and password revealed only to joined players at unlock time",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "released": { "type": "boolean" },
+        "unlockAtMillis": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "roomPassword", "released", "unlockAtMillis", "updatedAt"]
+    },
+    "MatchParticipant": {
+      "title": "MatchParticipant",
+      "description": "Player entry in a match",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "matchId": { "type": "string" },
+        "username": { "type": "string" },
+        "playerCode": { "type": "string" },
+        "inGameName": { "type": "string" },
+        "inGameUid": { "type": "string" },
+        "teamMembers": { "type": "array" },
+        "teamName": { "type": "string" },
+        "kills": { "type": "integer" },
+        "position": { "type": "integer" },
+        "winningAmount": { "type": "number" },
+        "paidEntryFee": { "type": "number" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "matchId", "username", "inGameName", "inGameUid", "kills", "position", "winningAmount", "paidEntryFee", "joinedAt", "updatedAt"]
+    },
+    "UserMatchRef": {
+      "title": "UserMatchRef",
+      "description": "Denormalized player joined match reference for My Matches tab",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "matchId": { "type": "string" },
+        "matchNumber": { "type": "string" },
+        "title": { "type": "string" },
+        "gameName": { "type": "string" },
+        "modeName": { "type": "string" },
+        "scheduledAtMillis": { "type": "integer" },
+        "entryFee": { "type": "number" },
+        "prizePool": { "type": "number" },
+        "status": { "type": "string" },
+        "inGameName": { "type": "string" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "matchId", "matchNumber", "title", "scheduledAtMillis", "entryFee", "prizePool", "status", "inGameName", "joinedAt"]
+    },
+    "EFootballSubmission": {
+      "title": "EFootballSubmission",
+      "description": "eFootball opponent room code exchange, screenshot proof, and dispute flag",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "matchId": { "type": "string" },
+        "username": { "type": "string" },
+        "teamName": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "claimedScore": { "type": "string" },
+        "screenshotUri": { "type": "string" },
+        "disputeReason": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "VERIFIED", "DISPUTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "matchId", "username", "teamName", "roomCode", "claimedScore", "status", "createdAt", "updatedAt"]
+    },
+    "MatchResult": {
+      "title": "MatchResult",
+      "description": "Completed match podium and full player breakdown",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "matchNumber": { "type": "string" },
+        "title": { "type": "string" },
+        "gameId": { "type": "string" },
+        "modeId": { "type": "string" },
+        "modeName": { "type": "string" },
+        "prizePool": { "type": "number" },
+        "perKillReward": { "type": "number" },
+        "entryFee": { "type": "number" },
+        "platform": { "type": "string" },
+        "matchType": { "type": "string" },
+        "mapName": { "type": "string" },
+        "totalPlayers": { "type": "integer" },
+        "podium": { "type": "array" },
+        "entries": { "type": "array" },
+        "publishedBy": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "matchNumber", "title", "gameId", "modeId", "modeName", "prizePool", "perKillReward", "entryFee", "platform", "matchType", "mapName", "totalPlayers", "podium", "entries", "publishedBy", "publishedAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "Player wallet balances",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "depositBalance": { "type": "number" },
+        "winningBalance": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "depositBalance", "winningBalance", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable wallet transaction ledger item",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["DEPOSIT", "ENTRY_FEE", "WINNING", "WITHDRAWAL", "REFUND", "ADMIN_ADJUST"] },
+        "amount": { "type": "number" },
+        "balanceAfter": { "type": "number" },
+        "referenceId": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "amount", "balanceAfter", "referenceId", "description", "createdAt"]
+    },
+    "DepositRequest": {
+      "title": "DepositRequest",
+      "description": "Add money deposit request",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "amount": { "type": "number" },
+        "methodId": { "type": "string" },
+        "methodName": { "type": "string" },
+        "flowType": { "type": "string", "enum": ["GATEWAY", "SEND_MONEY"] },
+        "senderNumber": { "type": "string" },
+        "trxId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "note": { "type": "string" },
+        "reviewedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "invoiceNumber", "amount", "methodId", "methodName", "flowType", "status", "createdAt", "updatedAt"]
+    },
+    "TrxIndex": {
+      "title": "TrxIndex",
+      "description": "Global duplicate TrxID prevention registry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "depositId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "depositId", "createdAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "Player winning balance withdrawal request",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "amount": { "type": "number" },
+        "methodName": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "PAID", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "reviewedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "amount", "methodName", "mobileNumber", "status", "createdAt", "updatedAt"]
+    },
+    "PaymentMethod": {
+      "title": "PaymentMethod",
+      "description": "Mobile banking payment method config",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "flowType": { "type": "string", "enum": ["GATEWAY", "SEND_MONEY"] },
+        "accountNumber": { "type": "string" },
+        "instructions": { "type": "string" },
+        "instructionsBn": { "type": "string" },
+        "supportsDeposit": { "type": "boolean" },
+        "supportsWithdraw": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "brandHex": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "flowType", "accountNumber", "supportsDeposit", "supportsWithdraw", "active", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Home screen promo carousel banner",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "actionUrl": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "titleBn", "actionUrl", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Home screen marquee announcement",
+      "type": "object",
+      "properties": {
+        "textEn": { "type": "string" },
+        "textBn": { "type": "string" },
+        "active": { "type": "boolean" },
+        "priority": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["textEn", "textBn", "active", "priority", "createdAt", "updatedAt"]
+    },
+    "GameRule": {
+      "title": "GameRule",
+      "description": "Bilingual tournament rules per mode",
+      "type": "object",
+      "properties": {
+        "modeId": { "type": "string" },
+        "modeName": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "contentEn": { "type": "string" },
+        "contentBn": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["modeId", "modeName", "titleEn", "titleBn", "contentEn", "contentBn", "sortOrder", "active", "updatedAt"]
+    },
+    "Leaderboard": {
+      "title": "Leaderboard",
+      "description": "Daily, Weekly, or Monthly top players",
+      "type": "object",
+      "properties": {
+        "period": { "type": "string", "enum": ["DAILY", "WEEKLY", "MONTHLY"] },
+        "entries": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["period", "entries", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification item",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "bodyBn": { "type": "string" },
+        "type": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "titleEn", "titleBn", "bodyEn", "bodyBn", "type", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Player support ticket",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED"] },
+        "assignedTo": { "type": "string" },
+        "assignedName": { "type": "string" },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "subject", "message", "category", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin action audit trail",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "module": { "type": "string" },
+        "action": { "type": "string" },
+        "targetId": { "type": "string" },
+        "summary": { "type": "string" },
+        "oldValue": { "type": "string" },
+        "newValue": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorEmail", "actorRole", "module", "action", "targetId", "summary", "createdAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global platform configuration",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string" },
+        "minDeposit": { "type": "number" },
+        "maxDeposit": { "type": "number" },
+        "minWithdrawal": { "type": "number" },
+        "dailyWithdrawLimitCount": { "type": "integer" },
+        "commissionPercent": { "type": "number" },
+        "maintenanceMode": { "type": "boolean" },
+        "forceUpdateVersion": { "type": "string" },
+        "telegramUrl": { "type": "string" },
+        "whatsappUrl": { "type": "string" },
+        "messengerUrl": { "type": "string" },
+        "tutorialAddMoneyUrl": { "type": "string" },
+        "tutorialRoomIdUrl": { "type": "string" },
+        "tutorialJoinMatchUrl": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appName", "minDeposit", "maxDeposit", "minWithdrawal", "dailyWithdrawLimitCount", "commissionPercent", "maintenanceMode", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/User" }, "description": "User profiles" },
+    "/users/{userId}/myMatches/{matchId}": { "schema": { "$ref": "#/entities/UserMatchRef" }, "description": "User joined matches" },
+    "/mobileIndex/{mobile}": { "schema": { "$ref": "#/entities/MobileIndex" }, "description": "Unique mobile number index" },
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/AdminAssignment" }, "description": "Admin and staff role assignments" },
+    "/roles/{roleId}": { "schema": { "$ref": "#/entities/Role" }, "description": "RBAC role definitions" },
+    "/games/{gameId}": { "schema": { "$ref": "#/entities/Game" }, "description": "Supported game categories" },
+    "/modes/{modeId}": { "schema": { "$ref": "#/entities/GameMode" }, "description": "Supported game modes" },
+    "/matches/{matchId}": { "schema": { "$ref": "#/entities/TournamentMatch" }, "description": "Tournament and custom room matches" },
+    "/matches/{matchId}/roomSecrets/{secretId}": { "schema": { "$ref": "#/entities/RoomSecrets" }, "description": "Match room ID and password" },
+    "/matches/{matchId}/participants/{userId}": { "schema": { "$ref": "#/entities/MatchParticipant" }, "description": "Match participants" },
+    "/matches/{matchId}/submissions/{userId}": { "schema": { "$ref": "#/entities/EFootballSubmission" }, "description": "eFootball match submissions and disputes" },
+    "/results/{matchId}": { "schema": { "$ref": "#/entities/MatchResult" }, "description": "Match results" },
+    "/wallets/{userId}": { "schema": { "$ref": "#/entities/Wallet" }, "description": "Player wallets" },
+    "/transactions/{txId}": { "schema": { "$ref": "#/entities/WalletTransaction" }, "description": "Wallet transactions" },
+    "/deposits/{depositId}": { "schema": { "$ref": "#/entities/DepositRequest" }, "description": "Deposit requests" },
+    "/trxIndex/{trxId}": { "schema": { "$ref": "#/entities/TrxIndex" }, "description": "Duplicate TrxID guard" },
+    "/withdrawals/{withdrawalId}": { "schema": { "$ref": "#/entities/WithdrawalRequest" }, "description": "Withdrawal requests" },
+    "/paymentMethods/{methodId}": { "schema": { "$ref": "#/entities/PaymentMethod" }, "description": "Payment method configs" },
+    "/banners/{bannerId}": { "schema": { "$ref": "#/entities/Banner" }, "description": "Home banners" },
+    "/notices/{noticeId}": { "schema": { "$ref": "#/entities/Notice" }, "description": "Notice marquee items" },
+    "/rules/{ruleId}": { "schema": { "$ref": "#/entities/GameRule" }, "description": "Rules per game/mode" },
+    "/leaderboards/{period}": { "schema": { "$ref": "#/entities/Leaderboard" }, "description": "Leaderboard snapshots" },
+    "/notifications/{notifId}": { "schema": { "$ref": "#/entities/AppNotification" }, "description": "Notifications" },
+    "/tickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Support tickets" },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Admin audit logs" },
+    "/settings/{docId}": { "schema": { "$ref": "#/entities/AppSettings" }, "description": "Global platform settings" }
+  }
+}

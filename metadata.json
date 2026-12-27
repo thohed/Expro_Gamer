@@ -1,0 +1,6 @@
+{
+  "name": "Expo Gamer",
+  "description": "Esports tournament and custom room platform for Bangladesh with wallet, match rooms, leaderboards, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

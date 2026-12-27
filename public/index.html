@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#0B1120">
+  <meta name="description" content="Expo Gamer - Bangladesh Esports Tournament and Custom Room Platform for Free Fire, PUBG Mobile, and eFootball.">
+  <title>Expo Gamer - Bangladesh Esports Platform</title>
+
+  <!-- PWA Manifest & App Icons -->
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/jpeg" href="/assets/aistudio/logo.jpg">
+  <link rel="apple-touch-icon" href="/assets/aistudio/logo.jpg">
+
+  <!-- Google Fonts: Inter and Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #0B1120;
+      --card-bg: #111827;
+      --accent-amber: #FFC107;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    body {
+      background-color: var(--bg-deep);
+      color: #F8FAFC;
+      font-family: 'Inter', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+    .app-viewport {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      position: relative;
+      background: var(--bg-deep);
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      overflow-x: hidden;
+    }
+    .tabular-numbers {
+      font-variant-numeric: tabular-nums;
+    }
+    .bangla-text {
+      line-height: 1.6;
+    }
+    .english-heading {
+      line-height: 1.3;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-viewport" id="root">
+    <!-- Expo Gamer Mobile App Shell -->
+  </div>
+</body>
+</html>
